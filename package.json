@@ -1,0 +1,39 @@
+{
+  "name": "nezurei-com",
+  "version": "1.0.0",
+  "description": "Beautiful pink pastel anime-style blog and forum website with anime sketchbook aesthetic",
+  "main": "index.js",
+  "scripts": {
+    "dev": "live-server --port=3000 --open=./templates/index.html",
+    "build:css": "npx postcss static/css/styles.css -o static/css/styles.min.css",
+    "lint": "eslint static/js/",
+    "test": "node tests/simple-test.js",
+    "start": "node server.js",
+    "server": "node server.js"
+  },
+  "keywords": [
+    "anime",
+    "blog",
+    "forum",
+    "pastel",
+    "sketchbook",
+    "doki-doki"
+  ],
+  "author": "Mandy (blazewing/spare_theblox)",
+  "license": "MIT",
+  "devDependencies": {
+    "autoprefixer": "^10.4.19",
+    "cssnano": "^6.0.3",
+    "eslint": "^8.57.0",
+    "jest": "^29.7.0",
+    "live-server": "^1.2.2",
+    "postcss": "^8.4.38",
+    "postcss-cli": "^11.0.0"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.6",
+    "ejs": "^6.0.1",
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6"
+  }
+}

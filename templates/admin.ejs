@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - IP Tracker | Nezurei.com</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--bg-card);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background: var(--pastel-pink);
+            padding: 1.5rem;
+            border-radius: var(--border-radius-sketchy);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--pink-accent);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+        }
+        
+        .ip-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+        
+        .ip-table th, .ip-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px dashed var(--sketchy-line);
+        }
+        
+        .ip-table th {
+            background: var(--bg-secondary);
+            font-weight: bold;
+        }
+        
+        .ip-table tr:hover {
+            background: var(--soft-lavender);
+        }
+        
+        .ip-address {
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            background: var(--pastel-pink);
+            border: 2px dashed var(--sketchy-line);
+            border-radius: var(--border-radius-soft);
+            cursor: pointer;
+            font-family: var(--font-body);
+        }
+        
+        .btn:hover {
+            background: var(--blush-pink);
+        }
+        
+        .refresh-btn {
+            background: var(--pastel-purple);
+        }
+        
+        .export-btn {
+            background: var(--cream);
+        }
+        
+        .clear-btn {
+            background: #ffd1d1;
+        }
+        
+        .timestamp {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .username-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            background: var(--soft-lavender);
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+        
+        .anonymous {
+            background: var(--bg-secondary);
+            color: var(--text-light);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+        }
+        
+        .error {
+            background: #ffd1d1;
+            padding: 1rem;
+            border-radius: var(--border-radius-soft);
+            color: #d32f2f;
+            margin: 1rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-container {
+                padding: 1rem;
+            }
+            
+            .ip-table {
+                font-size: 0.8rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-screen sketchy-border" id="loading">
+        <div class="loading-content">
+            <div class="heart-animation">🔍</div>
+            <div class="loading-text sketchy-text">Cargando IP Tracker...</div>
+        </div>
+    </div>
+
+    <nav class="sketchy-navigation">
+        <div class="mandy-archive">
+            <span class="sketchy-text">IP Tracker Admin</span>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="/" class="sketchy-border nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Volver al Sitio</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/myip" class="sketchy-border nav-link">
+                    <i class="fas fa-network-wired"></i>
+                    <span>Ver Mi IP</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="admin-container sketchy-border" id="admin-content" style="display: none;">
+        <h1 class="sketchy-text">🔍 IP Tracker - Nezurei.com</h1>
+        <p>Panel de administración para rastrear accesos al sitio web</p>
+        
+        <div class="stats-grid" id="stats-grid">
+            <!-- Las estadísticas se cargarán aquí -->
+        </div>
+        
+        <div class="controls">
+            <button class="btn refresh-btn" onclick="loadIPData()">
+                <i class="fas fa-sync-alt"></i> Actualizar
+            </button>
+            <button class="btn export-btn" onclick="exportData()">
+                <i class="fas fa-download"></i> Exportar CSV
+            </button>
+            <button class="btn clear-btn" onclick="clearData()">
+                <i class="fas fa-trash"></i> Limpiar Datos
+            </button>
+        </div>
+        
+        <div id="error-container"></div>
+        
+        <div class="table-container">
+            <table class="ip-table sketchy-border" id="ip-table">
+                <thead>
+                    <tr>
+                        <th>IP Address</th>
+                        <th>Usuario</th>
+                        <th>Fecha/Hora</th>
+                        <th>Página</th>
+                        <th>Navegador</th>
+                    </tr>
+                </thead>
+                <tbody id="ip-table-body">
+                    <!-- Las IPs se cargarán aquí -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="my-ip-section sketchy-border" style="margin-top: 2rem; padding: 1rem;">
+            <h3 class="sketchy-text"><i class="fas fa-desktop"></i> Tu Información Actual</h3>
+            <div id="my-ip-info">
+                <!-- Tu IP actual se cargará aquí -->
+            </div>
+        </div>
+        
+        <div class="info-box sketchy-border" style="margin-top: 2rem; padding: 1rem; background: var(--cream);">
+            <h4><i class="fas fa-info-circle"></i> Información Técnica</h4>
+            <p><strong>Nota:</strong> Este es un sistema de rastreo básico. En producción usarías una base de datos real y autenticación.</p>
+            <p><strong>IPs almacenadas:</strong> Máximo 1000 registros (los más antiguos se eliminan automáticamente)</p>
+            <p><strong>Privacidad:</strong> Las IPs se almacenan solo para análisis de tráfico</p>
+        </div>
+    </div>
+
+    <script>
+        // Cargar datos al iniciar
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                loadIPData();
+                loadMyIP();
+                
+                // Ocultar loading screen
+                document.getElementById('loading').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loading').style.display = 'none';
+                    document.getElementById('admin-content').style.display = 'block';
+                }, 500);
+            }, 1000);
+            
+            // Auto-refresh cada 30 segundos
+            setInterval(loadIPData, 30000);
+        });
+        
+        function loadIPData() {
+            fetch('/admin/ips')
+                .then(response => response.json())
+                .then(data => {
+                    updateStats(data);
+                    updateTable(data.entries);
+                    clearError();
+                })
+                .catch(error => {
+                    showError('Error cargando datos de IP: ' + error.message);
+                });
+        }
+        
+        function loadMyIP() {
+            fetch('/myip')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('my-ip-info').innerHTML = `
+                        <p><strong>Tu IP:</strong> <span class="ip-address">${data.your_ip}</span></p>
+                        <p><strong>Hora:</strong> <span class="timestamp">${new Date(data.timestamp).toLocaleString('es-ES')}</span></p>
+                        <p><strong>Navegador:</strong> ${data.user_agent.substring(0, 50)}...</p>
+                    `;
+                })
+                .catch(error => {
+                    console.error('Error cargando mi IP:', error);
+                });
+        }
+        
+        function updateStats(data) {
+            const stats = data.entries;
+            const uniqueIPs = new Set(stats.map(entry => entry.ip)).size;
+            const anonymousCount = stats.filter(entry => entry.username === 'Anonymous').length;
+            const registeredCount = stats.filter(entry => entry.username !== 'Anonymous').length;
+            
+            document.getElementById('stats-grid').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${data.total}</div>
+                    <div class="stat-label">Total de Visitas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${uniqueIPs}</div>
+                    <div class="stat-label">IPs Únicas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${registeredCount}</div>
+                    <div class="stat-label">Usuarios Registrados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${anonymousCount}</div>
+                    <div class="stat-label">Anónimos</div>
+                </div>
+            `;
+        }
+        
+        function updateTable(entries) {
+            const tableBody = document.getElementById('ip-table-body');
+            
+            if (entries.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 2rem;">
+                            <div class="empty-state">
+                                <div class="empty-icon">📭</div>
+                                <h3>No hay registros aún</h3>
+                                <p>Las IPs aparecerán aquí cuando alguien visite el sitio</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tableBody.innerHTML = entries.map(entry => `
+                <tr>
+                    <td class="ip-address">${entry.ip}</td>
+                    <td>
+                        <span class="username-badge ${entry.username === 'Anonymous' ? 'anonymous' : ''}">
+                            ${entry.username}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="timestamp">${entry.timestamp}</span>
+                    </td>
+                    <td>${entry.path}</td>
+                    <td title="${entry.userAgent}">
+                        ${getBrowserIcon(entry.userAgent)} ${getBrowserName(entry.userAgent)}
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        function getBrowserIcon(userAgent) {
+            if (userAgent.includes('Chrome')) return '🌐';
+            if (userAgent.includes('Firefox')) return '🦊';
+            if (userAgent.includes('Safari')) return '🍎';
+            if (userAgent.includes('Edge')) return '🔷';
+            if (userAgent.includes('Opera')) return '🎭';
+            return '💻';
+        }
+        
+        function getBrowserName(userAgent) {
+            if (userAgent.includes('Chrome')) return 'Chrome';
+            if (userAgent.includes('Firefox')) return 'Firefox';
+            if (userAgent.includes('Safari')) return 'Safari';
+            if (userAgent.includes('Edge')) return 'Edge';
+            if (userAgent.includes('Opera')) return 'Opera';
+            return 'Otro';
+        }
+        
+        function exportData() {
+            fetch('/admin/ips')
+                .then(response => response.json())
+                .then(data => {
+                    const csv = convertToCSV(data.entries);
+                    downloadCSV(csv, 'nezurei-ips.csv');
+                })
+                .catch(error => {
+                    showError('Error exportando datos: ' + error.message);
+                });
+        }
+        
+        function convertToCSV(data) {
+            const headers = ['IP', 'Usuario', 'Timestamp', 'Ruta', 'User Agent'];
+            const rows = data.map(entry => [
+                `"${entry.ip}"`,
+                `"${entry.username}"`,
+                `"${entry.timestamp}"`,
+                `"${entry.path}"`,
+                `"${entry.userAgent}"`
+            ]);
+            
+            return [headers, ...rows].map(row => row.join(',')).join('\n');
+        }
+        
+        function downloadCSV(csv, filename) {
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+        
+        function clearData() {
+            if (confirm('¿Estás seguro de que quieres limpiar todos los datos de IP? Esto no se puede deshacer.')) {
+                // En una implementación real, aquí llamarías a una API para limpiar
+                showError('Función de limpieza necesita implementación de backend completa');
+            }
+        }
+        
+        function showError(message) {
+            const errorContainer = document.getElementById('error-container');
+            errorContainer.innerHTML = `
+                <div class="error">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    ${message}
+                </div>
+            `;
+        }
+        
+        function clearError() {
+            document.getElementById('error-container').innerHTML = '';
+        }
+    </script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</body>
+</html>

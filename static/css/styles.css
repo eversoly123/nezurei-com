@@ -1,0 +1,709 @@
+/* Nezurei.com - Anime Sketchbook CSS
+   Pink Pastel Color Scheme with Sketchy Line Art */
+
+:root {
+  /* Primary pink pastel colors */
+  --pastel-pink: #ffd1dc;
+  --soft-pink: #ffb6c1;
+  --blush-pink: #ff9eb5;
+  --lilac-pink: #d8bfd8;
+  --baby-pink: #f4c2c2;
+  
+  /* Accent colors */
+  --pink-accent: #ff69b4;
+  --pastel-purple: #c8a2c8;
+  --soft-lavender: #e6e6fa;
+  --cream: #fffdd0;
+  
+  /* Text colors */
+  --text-dark: #5d3954;
+  --text-medium: #8a5362;
+  --text-light: #d4a5a5;
+  
+  /* Background colors */
+  --bg-primary: #fff5f7;
+  --bg-secondary: #fff0f5;
+  --bg-card: #fffafc;
+  
+  /* Border/line colors */
+  --sketchy-line: #ff9eb5;
+  --sketchy-shadow: rgba(255, 158, 181, 0.3);
+  
+  /* Animation colors */
+  --animation-pink: #ff9eb5;
+  --animation-purple: #d8bfd8;
+  
+  /* Fonts */
+  --font-heading: 'Fredoka One', 'Comic Neue', cursive;
+  --font-body: 'M PLUS Rounded 1c', sans-serif;
+  --font-handwritten: 'Comic Neue', cursive;
+  
+  /* Layout */
+  --border-radius-sketchy: 15px 5px 15px 5px; /* Irregular corners */
+  --border-radius-soft: 12px;
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 4rem;
+}
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Sketchy Border Utility Class */
+.sketchy-border {
+  border: 3px solid transparent;
+  border-image: var(--sketchy-border-svg) 10 stretch;
+  
+  /* Additional sketchy effect with multiple shadows */
+  box-shadow: 
+    0 0 0 1px rgba(255, 158, 181, 0.3),
+    0 0 0 2px rgba(255, 182, 193, 0.2),
+    0 0 0 3px rgba(255, 192, 203, 0.1);
+  
+  /* Irregular corners for hand-drawn feel */
+  border-radius: var(--border-radius-sketchy);
+  position: relative;
+}
+
+.sketchy-border::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 1px dashed var(--sketchy-line);
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Hand-drawn Text Effect */
+.sketchy-text {
+  font-family: var(--font-handwritten);
+  text-shadow: 
+    1px 1px 0 var(--sketchy-line),
+    -1px -1px 0 var(--sketchy-line),
+    1px -1px 0 var(--sketchy-line),
+    -1px 1px 0 var(--sketchy-line),
+    2px 2px 0 var(--sketchy-shadow);
+  letter-spacing: 0.5px;
+  position: relative;
+  display: inline-block;
+}
+
+/* Loading Screen */
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--pastel-pink);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.8s ease-out;
+}
+
+.loading-content {
+  text-align: center;
+  padding: var(--spacing-xl);
+  background-color: var(--bg-card);
+  max-width: 400px;
+}
+
+.heart-animation {
+  font-size: 4rem;
+  color: var(--pink-accent);
+  margin-bottom: var(--spacing-lg);
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.loading-text {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-lg);
+  color: var(--text-dark);
+}
+
+.sketchbook-animation {
+  width: 200px;
+  height: 150px;
+  margin: var(--spacing-lg) auto;
+  position: relative;
+  perspective: 1000px;
+}
+
+.page-turn {
+  width: 100%;
+  height: 100%;
+  background-color: var(--cream);
+  transform-origin: left center;
+  animation: page-turn 2s ease-in-out infinite;
+  border: 2px dashed var(--sketchy-line);
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.05); }
+}
+
+@keyframes page-turn {
+  0% { transform: perspective(1000px) rotateY(0deg); }
+  50% { transform: perspective(1000px) rotateY(-90deg); opacity: 0.5; }
+  100% { transform: perspective(1000px) rotateY(-180deg); opacity: 0; }
+}
+
+/* Navigation */
+.sketchy-navigation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--bg-secondary);
+  padding: var(--spacing-md);
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px dashed var(--sketchy-line);
+}
+
+.mandy-archive {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 5px 15px;
+  background: var(--pastel-pink);
+  border: 2px dashed var(--sketchy-line);
+  border-radius: 20px 5px 20px 5px;
+  transform: rotate(-2deg);
+  box-shadow: 
+    3px 3px 0 var(--sketchy-shadow),
+    6px 6px 0 rgba(255, 182, 193, 0.2);
+}
+
+.mandy-archive .sketchy-text {
+  font-family: var(--font-handwritten);
+  font-weight: 700;
+  color: var(--text-dark);
+  letter-spacing: 1px;
+  font-size: 1.1rem;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: var(--spacing-md);
+  margin: 0 auto;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  text-decoration: none;
+  color: var(--text-medium);
+  background-color: var(--bg-card);
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  background-color: var(--soft-pink);
+  transform: translateY(-2px);
+  animation: doki-bounce 0.5s ease;
+}
+
+.nav-link.active {
+  background-color: var(--blush-pink);
+  border-color: var(--pink-accent);
+  border-style: solid;
+  color: var(--text-dark);
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 10%;
+  width: 80%;
+  height: 3px;
+  background: var(--pink-accent);
+  border-radius: 3px;
+  animation: heartbeat 2s infinite;
+}
+
+@keyframes doki-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.05); }
+}
+
+.mobile-menu-toggle {
+  display: none;
+  padding: var(--spacing-sm);
+  background-color: var(--pastel-pink);
+  border: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  color: var(--text-dark);
+}
+
+.username-display {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 5px 15px;
+  background-color: var(--soft-lavender);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.username-change {
+  background: none;
+  border: none;
+  color: var(--pink-accent);
+  cursor: pointer;
+  padding: 2px;
+  font-size: 0.9rem;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 209, 220, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal-content {
+  background-color: var(--bg-card);
+  padding: var(--spacing-xl);
+  max-width: 500px;
+  width: 90%;
+}
+
+.modal-header {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.heart-decoration {
+  font-size: 2rem;
+  color: var(--pink-accent);
+  margin-top: var(--spacing-sm);
+  animation: float 3s ease-in-out infinite;
+}
+
+.input-group {
+  margin: var(--spacing-lg) 0;
+}
+
+#username-input {
+  width: 100%;
+  padding: var(--spacing-md);
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  background-color: var(--bg-primary);
+  color: var(--text-dark);
+  border: none;
+}
+
+.input-hint {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-top: var(--spacing-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.modal-footer {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  margin-top: var(--spacing-lg);
+}
+
+.btn {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  cursor: pointer;
+  background-color: var(--pastel-pink);
+  color: var(--text-dark);
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background-color: var(--blush-pink);
+  transform: translateY(-2px);
+  animation: doki-bounce 0.5s ease;
+}
+
+.btn-ghost {
+  background-color: transparent;
+  border: 2px dashed var(--sketchy-line);
+}
+
+/* Content Area */
+.content-area {
+  margin-top: 80px; /* Account for fixed navigation */
+  padding: var(--spacing-lg);
+  min-height: calc(100vh - 150px);
+}
+
+.content-section {
+  display: none;
+  animation: fade-in 0.5s ease-out;
+}
+
+.content-section[data-section="comics"] {
+  display: block;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 2px dashed var(--sketchy-line);
+}
+
+.section-controls {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+/* Comics Section */
+.comics-gallery {
+  background-color: var(--bg-card);
+  padding: var(--spacing-lg);
+  margin-top: var(--spacing-md);
+}
+
+.comic-display {
+  text-align: center;
+}
+
+.empty-state {
+  padding: var(--spacing-xl);
+  text-align: center;
+  color: var(--text-light);
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-md);
+}
+
+/* Wikis Section */
+.wikis-container {
+  background-color: var(--bg-card);
+  padding: var(--spacing-lg);
+  margin-top: var(--spacing-md);
+}
+
+.wikis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.search-input {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-dark);
+  border: none;
+  width: 200px;
+}
+
+/* Descriptions Section */
+.descriptions-container {
+  background-color: var(--bg-card);
+  padding: var(--spacing-lg);
+  margin-top: var(--spacing-md);
+}
+
+.descriptions-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Forum Section */
+.forum-container {
+  margin-top: var(--spacing-md);
+}
+
+.thread-list {
+  background-color: var(--bg-card);
+  padding: var(--spacing-lg);
+}
+
+.forum-stats {
+  display: flex;
+  gap: var(--spacing-md);
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+.post-form {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background-color: var(--bg-secondary);
+}
+
+.post-content {
+  width: 100%;
+  min-height: 150px;
+  padding: var(--spacing-md);
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-dark);
+  border: none;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.post-options {
+  margin-left: auto;
+}
+
+.option {
+  padding: var(--spacing-sm) var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  cursor: pointer;
+  background-color: var(--bg-primary);
+}
+
+/* Copyright Footer */
+.copyright-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--bg-secondary);
+  padding: var(--spacing-md);
+  text-align: center;
+  border-top: 3px dashed var(--sketchy-line);
+}
+
+.copyright-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.copyright-text {
+  display: flex;
+  gap: var(--spacing-lg);
+  font-size: 0.9rem;
+  color: var(--text-medium);
+}
+
+.footer-links {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.footer-link {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  text-decoration: none;
+  color: var(--text-medium);
+  font-size: 0.9rem;
+}
+
+/* Particles */
+.particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* NoScript Fallback */
+.noscript-warning {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: var(--spacing-xl);
+  background-color: var(--pastel-pink);
+  max-width: 500px;
+  text-align: center;
+  z-index: 9999;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .nav-menu {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background-color: var(--bg-secondary);
+    flex-direction: column;
+    padding: var(--spacing-lg);
+    display: none;
+    border-bottom: 3px dashed var(--sketchy-line);
+  }
+  
+  .nav-menu.mobile-visible {
+    display: flex;
+  }
+  
+  .mobile-menu-toggle {
+    display: block;
+  }
+  
+  .mandy-archive {
+    position: static;
+    margin-bottom: var(--spacing-md);
+    transform: rotate(0);
+  }
+  
+  .username-display {
+    position: static;
+    margin-top: var(--spacing-md);
+  }
+  
+  .section-header {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    align-items: stretch;
+  }
+  
+  .section-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .search-input {
+    width: 100%;
+  }
+  
+  .copyright-content {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+  
+  .copyright-text {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+  
+  .footer-links {
+    justify-content: center;
+  }
+  
+  .modal-footer {
+    flex-direction: column;
+  }
+  
+  .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --spacing-lg: 1rem;
+    --spacing-xl: 2rem;
+  }
+  
+  .loading-text {
+    font-size: 1.5rem;
+  }
+  
+  .heart-animation {
+    font-size: 3rem;
+  }
+  
+  .sketchbook-animation {
+    width: 150px;
+    height: 112px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .sketchy-navigation,
+  .loading-screen,
+  .modal-overlay,
+  .copyright-footer,
+  .particles-container,
+  .mobile-menu-toggle,
+  .section-controls button,
+  .post-form {
+    display: none !important;
+  }
+  
+  .content-area {
+    margin-top: 0;
+  }
+  
+  .sketchy-border {
+    border: 1px solid #ccc;
+    box-shadow: none;
+  }
+  
+  body {
+    background-color: white;
+    color: black;
+  }
+}

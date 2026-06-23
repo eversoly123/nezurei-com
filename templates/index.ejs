@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    
+    <!-- Anime Sketchbook Aesthetic -->
+    <link rel="stylesheet" href="/css/styles.css">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Anime-inspired Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka+One&family=M+PLUS+Rounded+1c:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Sketchy border SVG for CSS -->
+    <style id="sketchy-svg" type="text/css">
+        :root {
+            --sketchy-border-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M0,0 L20,0 M0,5 L20,5 M0,10 L20,10 M0,15 L20,15 M0,20 L20,20' stroke='%23ff9eb5' stroke-width='2' stroke-dasharray='5,3'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen with Doki Doki Animation -->
+    <div id="loading-screen" class="loading-screen sketchy-border">
+        <div class="loading-content">
+            <div class="heart-animation">❤</div>
+            <div class="loading-text sketchy-text">Loading Nezurei.com...</div>
+            <div class="sketchbook-animation">
+                <div class="page-turn"></div>
+            </div>
+            <div class="loading-subtext">Anime Sketchbook Blog & Forum</div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container" id="main-container" style="display: none;">
+        <!-- Navigation with "the mandy archive" -->
+        <nav class="sketchy-navigation">
+            <!-- "the mandy archive" display in top corner -->
+            <div class="mandy-archive">
+                <span class="sketchy-text">the mandy archive</span>
+            </div>
+            
+            <!-- Main navigation items -->
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#comics" class="sketchy-border nav-link" data-section="comics">
+                        <i class="fas fa-book-open"></i>
+                        <span>Comics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#wikis" class="sketchy-border nav-link" data-section="wikis">
+                        <i class="fas fa-user-ninja"></i>
+                        <span>Character Wikis</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#descriptions" class="sketchy-border nav-link" data-section="descriptions">
+                        <i class="fas fa-feather-alt"></i>
+                        <span>Random Descriptions</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#forum" class="sketchy-border nav-link" data-section="forum">
+                        <i class="fas fa-comments"></i>
+                        <span>Forum</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <!-- Mobile menu toggle -->
+            <button class="mobile-menu-toggle sketchy-border" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- Username display -->
+            <div class="username-display sketchy-border" id="username-display" style="display: none;">
+                <i class="fas fa-user"></i>
+                <span id="username-text"></span>
+                <button class="username-change" id="change-username">
+                    <i class="fas fa-edit"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Username Prompt Modal (for first-time visitors) -->
+        <div class="modal-overlay" id="username-modal">
+            <div class="modal-content sketchy-border">
+                <div class="modal-header">
+                    <h2 class="sketchy-text">Welcome to Nezurei.com!</h2>
+                    <div class="heart-decoration">❤</div>
+                </div>
+                <div class="modal-body">
+                    <p>Please enter a username to personalize your experience:</p>
+                    <div class="input-group">
+                        <input type="text" id="username-input" class="sketchy-border" 
+                               placeholder="Your anime nickname..." maxlength="30">
+                        <div class="input-hint">
+                            <i class="fas fa-info-circle"></i> This will be saved in your browser
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn sketchy-border" id="save-username">
+                        <i class="fas fa-check"></i> Continue
+                    </button>
+                    <button class="btn sketchy-border btn-ghost" id="skip-username">
+                        Skip for now
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <main class="content-area">
+            <div class="content-sections">
+                <!-- Comics Section -->
+                <section id="comics-section" class="content-section" data-section="comics">
+                    <div class="section-header">
+                        <h2 class="sketchy-text"><i class="fas fa-book-open"></i> Anime Comics</h2>
+                        <div class="section-controls">
+                            <button class="sketchy-border prev-btn">
+                                <i class="fas fa-chevron-left"></i> Previous
+                            </button>
+                            <span class="comic-counter">Comic 1 of 10</span>
+                            <button class="sketchy-border next-btn">
+                                Next <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="comics-gallery sketchy-border">
+                        <div class="comic-display" id="comic-display">
+                            <!-- Comics will be loaded here -->
+                            <div class="empty-state">
+                                <div class="empty-icon">🎨</div>
+                                <h3 class="sketchy-text">No comics loaded yet</h3>
+                                <p>Check back soon for beautiful anime comics!</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Character Wikis Section -->
+                <section id="wikis-section" class="content-section" data-section="wikis" style="display: none;">
+                    <div class="section-header">
+                        <h2 class="sketchy-text"><i class="fas fa-user-ninja"></i> Character Wikis</h2>
+                        <div class="section-controls">
+                            <input type="text" class="sketchy-border search-input" placeholder="Search characters...">
+                            <button class="sketchy-border filter-btn">
+                                <i class="fas fa-filter"></i> Filter
+                            </button>
+                        </div>
+                    </div>
+                    <div class="wikis-container sketchy-border">
+                        <div class="wikis-grid" id="wikis-grid">
+                            <!-- Character wikis will be loaded here -->
+                            <div class="empty-state">
+                                <div class="empty-icon">👤</div>
+                                <h3 class="sketchy-text">No character wikis yet</h3>
+                                <p>Be the first to create a character wiki!</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Random Descriptions Section -->
+                <section id="descriptions-section" class="content-section" data-section="descriptions" style="display: none;">
+                    <div class="section-header">
+                        <h2 class="sketchy-text"><i class="fas fa-feather-alt"></i> Random Descriptions</h2>
+                        <div class="section-controls">
+                            <button class="sketchy-border new-description-btn">
+                                <i class="fas fa-plus"></i> Add Description
+                            </button>
+                            <button class="sketchy-border randomize-btn">
+                                <i class="fas fa-random"></i> Randomize
+                            </button>
+                        </div>
+                    </div>
+                    <div class="descriptions-container sketchy-border">
+                        <div class="descriptions-list" id="descriptions-list">
+                            <!-- Random descriptions will be loaded here -->
+                            <div class="empty-state">
+                                <div class="empty-icon">✨</div>
+                                <h3 class="sketchy-text">No descriptions yet</h3>
+                                <p>Add some whimsical anime descriptions!</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Forum Section -->
+                <section id="forum-section" class="content-section" data-section="forum" style="display: none;">
+                    <div class="section-header">
+                        <h2 class="sketchy-text"><i class="fas fa-comments"></i> Anime Forum</h2>
+                        <div class="section-controls">
+                            <button class="sketchy-border new-thread-btn" id="new-thread-btn">
+                                <i class="fas fa-plus"></i> New Thread
+                            </button>
+                            <div class="forum-stats">
+                                <span class="stat"><i class="fas fa-comment"></i> 0 threads</span>
+                                <span class="stat"><i class="fas fa-users"></i> 0 online</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="forum-container">
+                        <div class="thread-list sketchy-border" id="thread-list">
+                            <!-- Forum threads will be loaded here -->
+                            <div class="empty-state">
+                                <div class="empty-icon">💬</div>
+                                <h3 class="sketchy-text">No threads yet</h3>
+                                <p>Start the first conversation!</p>
+                            </div>
+                        </div>
+                        
+                        <!-- New Thread Form (hidden by default) -->
+                        <div class="post-form sketchy-border" id="post-form" style="display: none;">
+                            <textarea class="sketchy-border post-content" 
+                                      placeholder="Type your message here... (4chan-style anonymous posting supported)"></textarea>
+                            <div class="form-actions">
+                                <button class="sketchy-border submit-post" id="submit-post">
+                                    <i class="fas fa-paper-plane"></i> Post Thread
+                                </button>
+                                <button class="sketchy-border cancel-post" id="cancel-post">
+                                    Cancel
+                                </button>
+                                <div class="post-options">
+                                    <label class="sketchy-border option">
+                                        <input type="checkbox" name="anonymous" checked> Post as Anonymous
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Copyright Notice -->
+        <footer class="copyright-footer sketchy-border">
+            <div class="copyright-content">
+                <div class="copyright-text">
+                    <span>Author: Mandy</span>
+                    <span>Creator: blazewing/spare_theblox</span>
+                    <span>&copy; 2024 Nezurei.com</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="sketchy-border footer-link">About</a>
+                    <a href="#" class="sketchy-border footer-link">Privacy</a>
+                    <a href="#" class="sketchy-border footer-link">Contact</a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Animation particles container -->
+        <div class="particles-container" id="particles-container"></div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="/js/animation-engine.js"></script>
+    <script src="/js/navigation-system.js"></script>
+    <script src="/js/authentication-module.js"></script>
+    <script src="/js/content-manager.js"></script>
+    <script src="/js/main.js"></script>
+    
+    <!-- NoScript fallback -->
+    <noscript>
+        <div class="noscript-warning sketchy-border">
+            <h3 class="sketchy-text">JavaScript Required</h3>
+            <p>This website uses JavaScript for the full anime sketchbook experience. Basic content is still available, but some features may be limited.</p>
+            <p>Please enable JavaScript to enjoy the complete Nezurei.com experience with Doki Doki animations!</p>
+        </div>
+    </noscript>
+</body>
+</html>
