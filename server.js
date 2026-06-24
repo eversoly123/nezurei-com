@@ -152,3 +152,115 @@ app.get('/myip', (req, res) => {
         user_agent: req.headers['user-agent']
     });
 });
+
+// Ruta para el panel de administración
+app.get('/admin', (req, res) => {
+    // En producción, aquí agregarías autenticación
+    res.render('admin', { 
+        title: 'Admin - IP Tracker | Nezurei.com'
+    });
+});
+
+// Ruta para ver IPs registradas (protegida) - API
+app.get('/admin/ips', (req, res) => {
+    // Aquí agregarías autenticación en producción
+    const entries = Array.from(trackingDB.entries())
+        .map(([id, entry]) => ({
+            id,
+            ...entry,
+            timestamp: new Date(entry.timestamp).toLocaleString('es-ES')
+        }))
+        .reverse(); // Más recientes primero
+    
+    res.json({
+        total: entries.length,
+        entries: entries.slice(0, 50) // Mostrar solo 50 más recientes
+    });
+});
+
+// Ruta para limpiar datos de IPs (protegida)
+app.delete('/admin/ips', (req, res) => {
+    // En producción, aquí agregarías autenticación
+    trackingDB.clear();
+    res.json({ success: true, message: 'Todos los datos de IP han sido eliminados' });
+});
+
+// Ruta para ruta simple de IP
+app.get('/ip', (req, res) => {
+    const clientIP = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+    const html = `
+        <!DOCTYPE html>
+        <html lang="es">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Tu IP | Nezurei.com</title>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+            <style>
+                body {
+                    font-family: 'Arial', sans-serif;
+                    background: linear-gradient(135deg, #ffd6e7, #e1d4ff);
+                    min-height: 100vh;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin: 0;
+                }
+                .ip-card {
+                    background: white;
+                    padding: 3rem;
+                    border-radius: 20px;
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                    max-width: 600px;
+                    text-align: center;
+                    border: 2px dashed #ff8eaa;
+                }
+                .ip-display {
+                    font-family: 'Courier New', monospace;
+                    font-size: 1.8rem;
+                    background: #ffeff6;
+                    padding: 1rem 2rem;
+                    border-radius: 10px;
+                    margin: 1.5rem 0;
+                    border: 1px solid #ffb8d1;
+                    color: #ff3366;
+                }
+                .btn {
+                    display: inline-block;
+                    background: #ff8eaa;
+                    color: white;
+                    padding: 0.8rem 2rem;
+                    border-radius: 25px;
+                    text-decoration: none;
+                    margin: 0.5rem;
+                    font-weight: bold;
+                    transition: transform 0.2s;
+                }
+                .btn:hover {
+                    transform: translateY(-2px);
+                    background: #ff5c8d;
+                }
+                .btn-back {
+                    background: #9d8bff;
+                }
+                .btn-back:hover {
+                    background: #7c68e3;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="ip-card">
+                <h1><i class="fas fa-network-wired"></i> Tu Dirección IP</h1>
+                <p>Esta es la dirección IP que el servidor ve:</p>
+                <div class="ip-display">${clientIP}</div>
+                <p><strong>Timestamp:</strong> ${new Date().toLocaleString('es-ES')}</p>
+                <div style="margin-top: 2rem;">
+                    <a href="/admin" class="btn"><i class="fas fa-shield-alt"></i> Panel Admin</a>
+                    <a href="/" class="btn btn-back"><i class="fas fa-home"></i> Volver al Sitio</a>
+                </div>
+            </div>
+        </body>
+        </html>
+    `;
+    res.send(html);
+});
